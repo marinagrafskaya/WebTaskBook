@@ -1,0 +1,149 @@
+.progress-bar {
+  height: 50px;
+  background: #e0e6ed;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar::after {
+  content: attr(data-width);
+  position: absolute;
+  color: #4a5568;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  font-size: 15px;
+  background: linear-gradient(to left, #b5daff, #6a1b9a);
+  transition: width 0.3s ease;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: progressAnimation 12s forwards;
+}
+
+#category {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.category-container {
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 30px;
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid rgb(181, 218, 255, 0.7);
+}
+
+.category-title .icon {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.category-icon-1 {
+  background-image: url(../img/category1.png);
+}
+.category-icon-2 {
+  background-image: url(../img/category2.png);
+}
+.category-icon-3 {
+  background-image: url(../img/category3.png);
+}
+.category-icon-4 {
+  background-image: url(../img/category4.png);
+}
+.category-icon-5 {
+  background-image: url(../img/category5.png);
+}
+.category-icon-6 {
+  background-image: url(../img/category6.png);
+}
+.category-icon-7 {
+  background-image: url(../img/category7.png);
+}
+.category-icon-8 {
+  background-image: url(../img/category8.png);
+}
+
+.tests-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.test-card {
+  background: #6a1b9a;
+  color: white;
+  border-radius: 10px;
+  padding: 20px;
+  transition: transform 0.3s;
+  cursor: pointer;
+  position: relative;
+}
+
+.test-card.completed {
+  background: #2e7d32;
+}
+
+.test-card.closed {
+  background-color: gray;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.test-card::after {
+  content: "Ожидает выполнения";
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  font-size: 15px;
+  border: 2px solid white;
+  padding: 5px;
+  border-radius: 10px;
+}
+
+.test-card.completed::after {
+  content: "Задача выполнена";
+  background-color: #005804;
+}
+
+.test-card.closed::after {
+  content: "Недоступен";
+  background-color: gray;
+}
+
+.test-card:hover {
+  transform: translateY(-5px);
+}
+
+.test-activity {
+  margin-top: 20px;
+}
+
+.test-title {
+  margin: 15px 0;
+  font-size: 20px;
+}
+
+@media (max-width: 400px) {
+  .tests-grid {
+    grid-template-columns: 1fr;
+  }
+}
