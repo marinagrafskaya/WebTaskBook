@@ -37,6 +37,7 @@
                     <select name="type">
                         <option value="Тест">Тест</option>
                         <option value="Практическая работа">Практическая работа</option>
+                        <option value="Теоретический материал">Теоретический материал</option>
                     </select>
                     <div>
                         <input type="file" name="file" accept=".pdf">

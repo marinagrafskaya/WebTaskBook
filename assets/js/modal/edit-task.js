@@ -44,6 +44,9 @@ document.querySelectorAll(".btn-edit-task")?.forEach((btn) => {
           <option value="Практическая работа" ${
             taskData.task.type === "Практическая работа" ? "selected" : ""
           }>Практическая работа</option>
+          <option value="Теоретический материал" ${
+            taskData.task.type === "Теоретический материал" ? "selected" : ""
+          }>Теоретический материал</option>
         </select>
 
         <div>

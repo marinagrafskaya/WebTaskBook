@@ -34,8 +34,7 @@ document.querySelectorAll("#usersBody .btn-task")?.forEach((btn) => {
                       task.is_completed === 0 ? "selected" : ""
                     }>Не пройден</option>
                 </select>
-            </div>
-            <hr>`
+            </div>`
           )
           .join("");
         forma.innerHTML += `<input type="hidden" name="id_user" value="${idUser}"/>`;

@@ -63,7 +63,7 @@ class Task
         SELECT t.*, g.title AS group_title 
         FROM `tasks` t
         LEFT JOIN `groups` g ON t.id_group = g.id
-        ORDER BY t.id_group, t.id');
+        ORDER BY t.id_group, t.id DESC');
 
         $tasks = $sql->fetchAll();
 
@@ -102,6 +102,7 @@ class Task
         ON t.id = ct.id_task 
         AND ct.id_user = :id_user
         WHERE (:status IS NULL OR t.status = :status)
+        ORDER BY t.id DESC
         ");
 
         $sql->execute(['id_user' => $request["id"], 'status' => $request["status"] ?? null]);

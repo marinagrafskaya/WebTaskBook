@@ -30,7 +30,7 @@ class File
 
         $path = DIRECTORY_SEPARATOR . $dir . DIRECTORY_SEPARATOR . $fileName;
 
-        if (move_uploaded_file($tmpPath, $_SERVER['DOCUMENT_ROOT'] . $path)) {
+        if (move_uploaded_file($tmpPath,  $path)) {
             return $path;
         }
 

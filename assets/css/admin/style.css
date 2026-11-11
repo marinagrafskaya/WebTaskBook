@@ -111,6 +111,7 @@
 
 .wrapper-scroll {
   overflow-y: auto;
+  max-height: 300px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -277,6 +278,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #2d3748;
 }
 
 @media (max-width: 500px) {

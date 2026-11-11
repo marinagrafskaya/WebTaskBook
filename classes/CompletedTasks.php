@@ -26,12 +26,13 @@ class CompletedTasks
 
             if ($exists && $task['status'] == 0) {
                 $sql = $this::$db->prepare("DELETE FROM completed_tasks WHERE id_user = :id_user AND id_task = :id_task");
+                $sql->execute(["id_user" => $request['id_user'], "id_task" => $task['id_task']]);
             } else if (!$exists && $task['status'] == 1) {
                 $sql = $this::$db->prepare("INSERT INTO completed_tasks (id_user, id_task) VALUES (:id_user, :id_task)");
+                $sql->execute(["id_user" => $request['id_user'], "id_task" => $task['id_task']]);
             }
         }
 
-        $sql->execute(["id_user" => $request['id_user'], "id_task" => $task['id_task']]);
 
         $this->progress($request['id_user']);
         $this->message[] = "<b class='successfully'>Изменения успешно сохранены!</b>";

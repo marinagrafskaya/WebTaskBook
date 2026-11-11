@@ -86,7 +86,7 @@
             </div>
 
             <form method="POST" action="../action/task/update-task-status.php" class="tests-container tasksList">
-                <div class="wrapper-scroll" id="container2"></div>
+                <div class="wrapper-scroll"></div>
                 <button class="btn btn-task-status">Сохранить</button>
             </form>
         </div>
