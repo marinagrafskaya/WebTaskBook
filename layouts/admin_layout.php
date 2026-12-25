@@ -14,7 +14,13 @@
 
     <header>
         <div class="container">
-            <div class="logo">WebTaskBook</div>
+            <a href="/admin/" class="logo-container">
+                <div class="logo"><img src="../assets/img/logo.svg" alt="Лого"></div>
+                <div>
+                    <div class="logo-title">АСУО</div>
+                    <div class="logo-sub">ModTrack</div>
+                </div>
+            </a>
             <div class="user-info">
                 <div class="icon">
                     <img src="../assets/img/user.png" alt="user">

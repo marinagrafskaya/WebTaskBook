@@ -107,9 +107,29 @@ img {
   height: 30px;
 }
 
-.logo .img {
-  width: 150px;
-  height: 150px;
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+}
+
+.logo-title {
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+
+.logo-sub {
+  font-size: 14px;
+  color: var(--accent-solid);
+  font-weight: 700;
 }
 
 header {
@@ -167,12 +187,6 @@ header .container .search-box .search-box-result a {
 header .container .search-box .search-box-result li:hover {
   background-color: #dce8f4;
   border-radius: 5px;
-}
-
-.logo {
-  font-size: 40px;
-  font-weight: bold;
-  color: #6a1b9a;
 }
 
 .user-info {

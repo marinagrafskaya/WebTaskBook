@@ -13,7 +13,13 @@
 <body>
     <header>
         <div class="container">
-            <div class="logo">WebTaskBook</div>
+            <a href="/" class="logo-container">
+                <div class="logo"><img src="../assets/img/logo.svg" alt="Лого"></div>
+                <div>
+                    <div class="logo-title">АСУО</div>
+                    <div class="logo-sub">ModTrack</div>
+                </div>
+            </a>
             <div class="search-box">
                 <input type="text" id="searchTask" placeholder="Поиск заданий..." />
                 <ul class="search-box-result">
