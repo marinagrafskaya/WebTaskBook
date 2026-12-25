@@ -1,16 +1,88 @@
-@font-face {
-  font-family: "Sofia_Sans";
-  src: url(../fonts/Sofia_Sans/SofiaSans-VariableFont_wght.ttf);
+:root {
+  --bg-page: #eef1f7;
+  --bg-card: #ffffff;
+  --bg-elevated: #f8fafc;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border-soft: rgba(124, 131, 247, 0.25);
+  --accent-grad: linear-gradient(135deg, #7c83f7 0%, #5ec2f7 100%);
+  --accent-solid: #6c7bf5;
+  --accent-light: #e0e7ff;
+  --accent-soft: #eef2ff;
+  --success-bg: #bbf7d0;
+  --success-text: #166534;
+  --warn-bg: #fef9c3;
+  --warn-text: #854d0e;
+  --danger-bg: #fecaca;
+  --danger-text: #991b1b;
+  --shadow: 0 8px 24px rgba(30, 41, 59, 0.07);
+  --shadow-lg: 0 20px 50px rgba(30, 41, 59, 0.14);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f1423;
+  --bg-card: #172033;
+  --bg-elevated: #1e2942;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border-soft: rgba(124, 131, 247, 0.35);
+  --accent-solid: #7c83f7;
+  --accent-light: #263359;
+  --accent-soft: #202c4a;
+  --success-bg: #14532d;
+  --success-text: #86efac;
+  --warn-bg: #713f12;
+  --warn-text: #fde047;
+  --danger-bg: #7f1d1d;
+  --danger-text: #fca5a5;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 body {
-  font-family: "Sofia_Sans", sans-serif;
-  background-color: #f8f9fa;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
   margin: 0;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--transition);
+}
+
+body::before {
+  width: 460px;
+  height: 460px;
+  top: -160px;
+  right: -120px;
+  background: radial-gradient(circle at 70% 70%, #7c83f7 0%, transparent 70%);
+}
+
+body::after {
+  width: 520px;
+  height: 520px;
+  bottom: -200px;
+  left: -140px;
+  background: radial-gradient(circle at 70% 70%, #5ec2f7 0%, transparent 70%);
 }
 
 h2 {
@@ -18,12 +90,15 @@ h2 {
 }
 
 .login-container {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 30px 28px;
   max-width: 500px;
   width: 100%;
+  z-index: 100;
+  margin: 0 20px;
 }
 
 form {
@@ -33,36 +108,54 @@ form {
 }
 
 .message {
-  color: red;
+  color: var(--danger-text);
   margin-bottom: 15px;
 }
 
 input {
-  padding: 12px 20px;
-  border: 2px solid #e0e6ed;
-  border-radius: 8px;
-  font-size: 16px;
-  transition: border-color 0.3s ease;
+  padding: 12px 14px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-elevated);
+  outline: none;
+  font-size: 14px;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
 }
 
 input:focus {
-  border-color: #b5daff;
-  outline: none;
+  border-color: var(--accent-solid);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 button {
-  padding: 10px 15px;
-  background: #6a1b9a;
-  color: white;
-  border: none;
-  border-radius: 4px;
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(108, 123, 245, 0.36);
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  font-weight: 700;
+  font-size: 14.5px;
   cursor: pointer;
-  font-size: 15px;
+  transition:
+    transform 0.15s,
+    opacity 0.2s,
+    border-color var(--transition),
+    background var(--transition);
 }
 
 button:hover {
-  color: black;
-  background: #b5daff;
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .content {
