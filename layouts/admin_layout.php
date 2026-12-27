@@ -67,6 +67,13 @@
 
     <footer>
         <div class="container">
+            <a href="/" class="logo-container">
+                <div class="logo"><img src="../assets/img/logo.svg" alt="Лого"></div>
+                <div>
+                    <div class="logo-title">АСУО</div>
+                    <div class="logo-sub">ModTrack</div>
+                </div>
+            </a>
             <p>
                 Данное веб-приложение создано исключительно в образовательных целях
                 для использования на учебных занятиях
