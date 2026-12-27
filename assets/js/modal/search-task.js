@@ -62,7 +62,7 @@ function displayResults(data) {
     
     return `
       <a ${href} class="search-item ${linkClass}">
-          <img alt="" />
+          <img src="/assets/img/no-photo.png" alt="" />
           <div class="search-item-body">
             <div class="search-item-title">${task.title}</div>
             <div class="search-item-meta">
