@@ -1,4 +1,11 @@
 <main>
+    <section class="analytics-section" id="analytics-block">
+        <div>
+            <h1 class="analytics-title">Аналитика</h1>
+            <p class="analytics-desc">Сводная статистика обучения по всем дисциплинам: общий прогресс, активные и завершённые курсы.</p>
+        </div>
+    </section>
+
     <section id="category">
         <?php if (empty($tasks)): ?>
             <p>Нет доступных заданий</p>
