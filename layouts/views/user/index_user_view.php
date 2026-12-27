@@ -24,6 +24,7 @@
                 <a href="" class="btn btn-outline">Выполненные курсы</a>
             </div>
         </div>
+        <div class="charts-showcase" id="analytics-charts" data-overall="<?= $user['progress'] ?>" data-active="<?= $user['active_courses'] ?>" data-done="<?= $user['completed_courses'] ?>"></div>
     </section>
 
     <section id="category">
