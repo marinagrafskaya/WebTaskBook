@@ -61,12 +61,15 @@ function displayResults(data) {
     const href = task.status ? `href="${task.file}"` : "";
     
     return `
-      <li>
-        <a class="${linkClass}" ${href}>
-          <span class="group">${task.group_title}</span>
-          <span class="title">${task.title}</span>
+      <a ${href} class="search-item ${linkClass}">
+          <img alt="" />
+          <div class="search-item-body">
+            <div class="search-item-title">${task.title}</div>
+            <div class="search-item-meta">
+              ${task.group_title}
+            </div>
+          </div>
         </a>
-      </li>
     `;
   }).join("");
 }

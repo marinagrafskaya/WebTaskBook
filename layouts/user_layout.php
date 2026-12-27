@@ -23,7 +23,7 @@
 
             <div class="search-box">
                 <input type="text" id="searchTask" placeholder="Поиск заданий..." />
-                <ul class="search-box-result"></ul>
+                <div class="search-box-result"></div>
             </div>
 
             <nav class="header-actions">
