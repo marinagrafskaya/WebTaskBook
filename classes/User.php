@@ -32,7 +32,7 @@ class User
         return $user;
     }
 
-    public function getUserCourseStats($userId)
+    private function getUserCourseStats($userId)
     {
         $sqlCompleted = $this::$db->prepare("
         SELECT COUNT(DISTINCT id_task)

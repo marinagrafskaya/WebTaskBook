@@ -1,11 +1,4 @@
 <main>
-    <section id="progress">
-        <h1>Общий прогресс:<h2>
-            <div class="progress-bar" data-width="<?= $user['progress'] ?>%">
-                <div class="progress-fill" style="max-width: <?= $user['progress'] ?>%"></div>
-            </div>
-    </section>
-
     <section id="category">
         <?php if (empty($tasks)): ?>
             <p>Нет доступных заданий</p>
