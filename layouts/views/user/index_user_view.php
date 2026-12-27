@@ -3,6 +3,22 @@
         <div>
             <h1 class="analytics-title">Аналитика</h1>
             <p class="analytics-desc">Сводная статистика обучения по всем дисциплинам: общий прогресс, активные и завершённые курсы.</p>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-icon-box"><img src="assets/img/header-actions/plans.png" alt="Активные курсы"></div>
+                    <div>
+                        <div class="stat-num"><?= $user['active_courses'] ?></div>
+                        <div class="stat-label">Активные курсы</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon-box"><img src="assets/img/header-actions/completed.png" alt="Пройденные курсы"></div>
+                    <div>
+                        <div class="stat-num"><?= $user['completed_courses'] ?></div>
+                        <div class="stat-label">Пройденные курсы</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
