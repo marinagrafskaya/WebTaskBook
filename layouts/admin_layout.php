@@ -21,23 +21,26 @@
                     <div class="logo-sub">ModTrack</div>
                 </div>
             </a>
-            <div class="user-info">
-                <div class="icon">
-                    <img src="../assets/img/user.png" alt="user">
+
+            <nav class="header-actions">
+                <div class="user-info">
+                    <span><?= $user['name'] . ' ' . $user['surname'] ?></span>
+                    <div class="icon">
+                        <img src="../assets/img/header-actions/user.png" alt="user">
+                    </div>
                 </div>
-                <span><?= $user['name'] . ' ' . $user['surname'] ?></span>
-                <div class="icon btn-quick-actions">
-                    <img src="../assets/img/quick-actions.png" alt="quick-actions">
-                </div>
-                <a class="logout icon" href="../action/user/logout.php">
-                    <img src="../assets/img/logout.png" alt="logout">
+
+                <a class="logout icon" href="/admin/">
+                    <img src="../assets/img/header-actions/home.png" alt="home">
                 </a>
-            </div>
+                <a class="logout icon" href="/admin/tasks.php">
+                    <img src="../assets/img/header-actions/admin.png" alt="admin">
+                </a>
+                <a class="logout icon" href="../action/user/logout.php">
+                    <img src="../assets/img/header-actions/logout.png" alt="logout">
+                </a>
+            </nav>
         </div>
-        <nav>
-            <div><a href="index.php">Ученики</a></div>
-            <div><a href="tasks.php">Задания</a></div>
-        </nav>
 
         <div class="quick-actions-modal" id="quickActionsModal">
             <div class="modal-content">
