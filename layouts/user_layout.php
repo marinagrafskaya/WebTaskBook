@@ -20,28 +20,26 @@
                     <div class="logo-sub">ModTrack</div>
                 </div>
             </a>
+
             <div class="search-box">
                 <input type="text" id="searchTask" placeholder="Поиск заданий..." />
                 <ul class="search-box-result">
                 </ul>
             </div>
-            <div class="user-info">
-                <div class="icon">
-                    <img src="assets/img/user.png" alt="user">
+
+            <nav class="header-actions">
+                <div class="user-info">
+                    <span><?= $user['name'] . ' ' . $user['surname'] ?></span>
+                    <div class="icon">
+                        <img src="../assets/img/header-actions/user.png" alt="user">
+                    </div>
                 </div>
-                <span><?= $user['name'] . ' ' . $user['surname'] ?></span>
-                <a class="logout icon" href="action/user/logout.php">
-                    <img src="assets/img/logout.png" alt="logout">
+
+                <a class="logout icon" href="../action/user/logout.php">
+                    <img src="../assets/img/header-actions/logout.png" alt="logout">
                 </a>
-            </div>
+            </nav>
         </div>
-        <nav>
-            <?php if (!empty($tasks)): ?>
-                <?php foreach ($tasks as $group): ?>
-                    <div><a href="#category_<?= $group['group_id'] ?>"><?= $group['group_title'] ?></a></div>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </nav>
     </header>
 
     <?= View::renderContent($this->view, $this->data); ?>
