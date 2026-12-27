@@ -19,6 +19,10 @@
                     </div>
                 </div>
             </div>
+             <div class="analytics-buttons">
+                <a href="" class="btn btn-primary">Все курсы</a>
+                <a href="" class="btn btn-outline">Выполненные курсы</a>
+            </div>
         </div>
     </section>
 
