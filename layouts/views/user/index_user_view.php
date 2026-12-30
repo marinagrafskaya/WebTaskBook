@@ -1,9 +1,30 @@
-<main>
-    <section id="progress">
-        <h1>Общий прогресс:<h2>
-            <div class="progress-bar" data-width="<?= $user['progress'] ?>%">
-                <div class="progress-fill" style="max-width: <?= $user['progress'] ?>%"></div>
+<main class="container">
+    <section class="analytics-section" id="analytics-block">
+        <div>
+            <h1 class="analytics-title">Аналитика</h1>
+            <p class="analytics-desc">Сводная статистика обучения по всем дисциплинам: общий прогресс, активные и завершённые курсы.</p>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-icon-box"><img src="assets/img/header-actions/plans.png" alt="Активные курсы"></div>
+                    <div>
+                        <div class="stat-num"><?= $user['active_courses'] ?></div>
+                        <div class="stat-label">Активные курсы</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon-box"><img src="assets/img/header-actions/completed.png" alt="Пройденные курсы"></div>
+                    <div>
+                        <div class="stat-num"><?= $user['completed_courses'] ?></div>
+                        <div class="stat-label">Пройденные курсы</div>
+                    </div>
+                </div>
             </div>
+             <div class="analytics-buttons">
+                <a href="" class="btn btn-primary">Все курсы</a>
+                <a href="" class="btn btn-outline">Выполненные курсы</a>
+            </div>
+        </div>
+        <div class="charts-showcase" id="analytics-charts" data-overall="<?= $user['progress'] ?>" data-active="<?= $user['active_courses'] ?>" data-done="<?= $user['completed_courses'] ?>"></div>
     </section>
 
     <section id="category">

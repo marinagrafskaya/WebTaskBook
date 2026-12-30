@@ -61,6 +61,7 @@
 
     <script src="assets/js/icon.js"></script>
     <script src="assets/js/modal/search-task.js"></script>
+    <script src="assets/js/analytics-charts.js"></script>
 
 </body>
 

@@ -23,9 +23,45 @@ class User
 
         $user = $sql->fetch();
 
+        if ($user) {
+            $stats = $this->getUserCourseStats($request['id']);
+            $user['active_courses'] = $stats['active'];
+            $user['completed_courses'] = $stats['completed'];
+        }
+
         return $user;
     }
 
+    private function getUserCourseStats($userId)
+    {
+        $sqlCompleted = $this::$db->prepare("
+        SELECT COUNT(DISTINCT id_task)
+        FROM completed_tasks
+        WHERE id_user = :id_user");
+
+        $sqlCompleted->execute(['id_user' => $userId]);
+        $completed = $sqlCompleted->fetchColumn();
+
+        $sqlActive = $this::$db->prepare("
+        SELECT COUNT(*)
+        FROM tasks t
+        WHERE t.status = 1
+          AND NOT EXISTS (
+              SELECT 1
+              FROM completed_tasks ct
+              WHERE ct.id_task = t.id
+                AND ct.id_user = :id_user
+          )");
+
+        $sqlActive->execute(['id_user' => $userId]);
+        $active = $sqlActive->fetchColumn();
+
+        return [
+            'active' => $active,
+            'completed' => $completed,
+        ];
+    }
+    
     public function authorization($request)
     {
         $sql = $this::$db->prepare("SELECT * FROM `users` WHERE `login`= :login_value AND `password` = :password_value");
