@@ -1,4 +1,4 @@
-<main>
+<main class="container">
     <section class="analytics-section" id="analytics-block">
         <div>
             <h1 class="analytics-title">Аналитика</h1>
